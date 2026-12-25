@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List · 待办清单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="weather" id="weather-card" aria-live="polite">
+      <div class="weather__head">
+        <span class="weather__city">北京 · 今日天气</span>
+        <span class="weather__time" id="weather-time">更新中…</span>
+      </div>
+
+      <div class="weather__body" id="weather-body">
+        <div class="weather__temp">
+          <span id="weather-temp">--</span><span class="weather__unit">°C</span>
+        </div>
+        <div class="weather__meta">
+          <p>天气 <strong id="weather-desc">获取中…</strong></p>
+          <p>体感 <strong id="weather-feels">-- °C</strong></p>
+          <p>风速 <strong id="weather-wind">-- km/h</strong></p>
+        </div>
+      </div>
+
+      <p class="weather__error" id="weather-error" hidden>天气暂时无法获取</p>
+    </section>
+
+    <header class="app__header">
+      <h1 class="app__title">待办清单</h1>
+      <p class="app__subtitle">记录今天要做的事，完成一件勾掉一件</p>
+    </header>
+
+    <form class="form" id="task-form" autocomplete="off">
+      <input
+        class="form__input"
+        id="task-input"
+        type="text"
+        placeholder="输入新任务，按回车添加…"
+        maxlength="60"
+        aria-label="新任务内容"
+      >
+      <button class="form__submit" type="submit">添加</button>
+    </form>
+
+    <p class="empty" id="empty">暂无任务，先添加一条吧</p>
+    <ul class="task-list" id="task-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
