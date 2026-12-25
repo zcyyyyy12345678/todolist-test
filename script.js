@@ -3,6 +3,8 @@ const form = document.getElementById('task-form');
 const input = document.getElementById('task-input');
 const list = document.getElementById('task-list');
 const emptyTip = document.getElementById('empty');
+const listFooter = document.getElementById('list-footer');
+const clearBtn = document.getElementById('clear-completed');
 
 // 生成一条任务的 DOM 结构
 function createTaskItem(text) {
@@ -39,6 +41,11 @@ function updateEmptyTip() {
   emptyTip.hidden = list.children.length > 0;
 }
 
+// 没有已完成任务时隐藏"清除已完成"按钮
+function updateListFooter() {
+  listFooter.hidden = list.querySelectorAll('.task--done').length === 0;
+}
+
 // 新增任务
 form.addEventListener('submit', function (event) {
   event.preventDefault();
@@ -51,6 +58,7 @@ form.addEventListener('submit', function (event) {
 
   list.append(createTaskItem(text));
   updateEmptyTip();
+  updateListFooter();
 
   input.value = '';
   input.focus();
@@ -65,6 +73,7 @@ list.addEventListener('change', function (event) {
   }
 
   checkbox.closest('.task').classList.toggle('task--done', checkbox.checked);
+  updateListFooter();
 });
 
 // 删除任务
@@ -77,6 +86,17 @@ list.addEventListener('click', function (event) {
 
   removeBtn.closest('.task').remove();
   updateEmptyTip();
+  updateListFooter();
+});
+
+// 清除已完成任务
+clearBtn.addEventListener('click', function () {
+  list.querySelectorAll('.task--done').forEach(function (item) {
+    item.remove();
+  });
+
+  updateEmptyTip();
+  updateListFooter();
 });
 
 // ---------------- 今日天气（Open-Meteo） ----------------
